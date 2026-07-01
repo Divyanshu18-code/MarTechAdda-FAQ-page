@@ -9,14 +9,13 @@ interface NavbarProps {
 export default function Navbar({ onTriggerModal, loggedInEmail, onLogout }: NavbarProps) {
   return (
     <nav 
-      style={{ backgroundColor: '#fbfaf883' }} 
-      className="fixed top-0 w-full z-40 backdrop-blur-xl border-b border-slate-200/40 shadow-sm h-[72px]"
+      className="fixed top-0 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/50 shadow-xs h-[72px]"
     >
       <div className="max-w-[1512px] mx-auto px-6 md:px-10 flex justify-between items-center h-full">
         
         {/* Brand Logo with Overlapping rings (from image) */}
         <div 
-          className="flex items-center gap-2.5 cursor-pointer hover:opacity-90 transition-all select-none"
+          className="flex items-center gap-3 cursor-pointer hover:opacity-90 transition-opacity select-none"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           <svg 
@@ -48,16 +47,7 @@ export default function Navbar({ onTriggerModal, loggedInEmail, onLogout }: Navb
             {/* Orange top-left arc (sits on top of Gray at upper-right intersection) */}
             <path d="M 200 140 A 50 50 0 0 1 250 90" stroke="#FF6F3F" strokeWidth="16" fill="none" />
           </svg>
-          <span 
-            style={{ 
-              width: "125.7px", 
-              height: "30px", 
-              fontSize: "20px", 
-              fontFamily: '"Switzer", "Switzer placeholder", sans-serif',
-              lineHeight: "30px"
-            }} 
-            className="font-extrabold text-slate-950 tracking-tight"
-          >
+          <span className="font-display text-xl font-bold text-on-surface tracking-tight leading-none">
             MarTechAdda
           </span>
         </div>
@@ -67,51 +57,47 @@ export default function Navbar({ onTriggerModal, loggedInEmail, onLogout }: Navb
           <a
             href="#"
             onClick={(e) => e.preventDefault()}
-            style={{ color: "#4c4c4c", fontSize: "15px", fontFamily: '"Inter", sans-serif' }}
-            className="font-medium hover:text-slate-900 transition-colors"
+            className="text-nav text-on-surface-variant hover:text-primary transition-colors py-2"
           >
             Marketing Services
           </a>
           <a
             href="#"
             onClick={(e) => e.preventDefault()}
-            style={{ color: "#4c4c4c", fontSize: "15px", fontFamily: '"Inter", sans-serif' }}
-            className="font-medium hover:text-slate-900 transition-colors"
+            className="text-nav text-on-surface-variant hover:text-primary transition-colors py-2"
           >
             How It Works
           </a>
           <a
             href="#"
             onClick={(e) => e.preventDefault()}
-            style={{ color: "#4c4c4c", fontSize: "15px", fontFamily: '"Inter", sans-serif' }}
-            className="font-semibold border-b-2 border-slate-900 pb-1"
+            className="text-nav-active text-primary border-b-2 border-primary pb-1.5 pt-0.5"
           >
             Resources
           </a>
           <a
             href="#"
             onClick={(e) => e.preventDefault()}
-            style={{ color: "#4c4c4c", fontSize: "15px", fontFamily: '"Inter", sans-serif' }}
-            className="font-medium hover:text-slate-900 transition-colors"
+            className="text-nav text-on-surface-variant hover:text-primary transition-colors py-2"
           >
             For Experts
           </a>
         </div>
 
         {/* Action CTAs / User Auth Area as in target image */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           {loggedInEmail ? (
-            <div className="flex items-center gap-3 bg-slate-50 border border-slate-100 rounded-full pl-3 pr-1 py-1">
-              <span className="text-xs font-semibold text-slate-700 hidden sm:inline max-w-[120px] truncate">
+            <div className="flex items-center gap-2 bg-hover-bg border border-outline-variant/80 rounded-full pl-3 pr-1 py-1">
+              <span className="text-body-sm font-medium text-on-surface-variant hidden sm:inline max-w-[120px] truncate">
                 {loggedInEmail}
               </span>
-              <div className="h-8 w-8 rounded-full bg-slate-950 text-white flex items-center justify-center font-bold text-xs">
+              <div className="h-8 w-8 rounded-full bg-primary text-white flex items-center justify-center font-semibold text-xs leading-none">
                 {loggedInEmail.charAt(0).toUpperCase()}
               </div>
               <button
                 onClick={onLogout}
                 title="Log Out"
-                className="p-1.5 rounded-full hover:bg-red-50 text-slate-400 hover:text-red-500 transition-colors"
+                className="p-1.5 rounded-full hover:bg-red-50 text-on-surface-variant hover:text-red-500 transition-colors"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -121,8 +107,7 @@ export default function Navbar({ onTriggerModal, loggedInEmail, onLogout }: Navb
               <button
                 id="navbar-login-btn"
                 onClick={() => onTriggerModal("login")}
-                style={{ color: "#4c4c4c", fontSize: "15px", fontFamily: '"Inter", sans-serif' }}
-                className="font-semibold hover:text-slate-900 transition-all cursor-pointer px-3 py-1.5"
+                className="text-nav-active text-on-surface-variant hover:text-primary transition-all cursor-pointer px-4 py-2 rounded-xl hover:bg-hover-bg"
               >
                 Login
               </button>
@@ -131,7 +116,7 @@ export default function Navbar({ onTriggerModal, loggedInEmail, onLogout }: Navb
 
           {/* Mobile menu trigger */}
           <button 
-            className="md:hidden p-2 rounded-lg hover:bg-slate-50 text-slate-600 cursor-pointer"
+            className="md:hidden p-2 rounded-lg hover:bg-hover-bg text-on-surface-variant cursor-pointer transition-colors"
             onClick={() => onTriggerModal("login")}
             title="Menu"
           >

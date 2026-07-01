@@ -40,15 +40,15 @@ export default function Footer({ onTriggerModal }: FooterProps) {
                 {/* Orange top-left arc (sits on top of Gray at upper-right intersection) */}
                 <path d="M 200 140 A 50 50 0 0 1 250 90" stroke="#FF6F3F" strokeWidth="16" fill="none" />
               </svg>
-              <span className="font-extrabold text-white tracking-tight text-xl">MarTechAdda</span>
+              <span className="font-display text-xl font-bold text-white tracking-tight leading-none">MarTechAdda</span>
             </div>
 
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+            <p className="text-body-sm text-slate-400 max-w-sm">
               Neutral Marketing Discovery & Safe Engagement. Building trust between businesses and marketing expertise.
             </p>
 
             {/* Micro social/globe icons as in image */}
-            <div className="flex gap-2.5 pt-2">
+            <div className="flex gap-2 pt-2">
               <button className="w-8 h-8 rounded-full border border-slate-900 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-900 transition-colors cursor-pointer" title="Language selection">
                 <Globe className="h-4 w-4" />
               </button>
@@ -63,20 +63,20 @@ export default function Footer({ onTriggerModal }: FooterProps) {
             
             {/* Column 1: Platform */}
             <div>
-              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-widest mb-4">Platform</h4>
+              <h4 className="text-overline text-slate-300 mb-4">Platform</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     Marketing Services
                   </a>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     How It Works
                   </a>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     For Experts
                   </a>
                 </li>
@@ -85,20 +85,20 @@ export default function Footer({ onTriggerModal }: FooterProps) {
 
             {/* Column 2: Resources */}
             <div>
-              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-widest mb-4">Resources</h4>
+              <h4 className="text-overline text-slate-300 mb-4">Resources</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="text-sm font-bold text-white hover:text-slate-200 transition-colors border-b border-white pb-0.5">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="text-body-sm font-semibold text-white hover:text-slate-200 transition-colors border-b border-white/80 pb-0.5 inline-block">
                     FAQ
                   </a>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => { e.preventDefault(); onTriggerModal("contact"); }} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => { e.preventDefault(); onTriggerModal("contact"); }} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     Support
                   </a>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => { e.preventDefault(); onTriggerModal("contact"); }} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => { e.preventDefault(); onTriggerModal("contact"); }} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     Contact Us
                   </a>
                 </li>
@@ -107,15 +107,15 @@ export default function Footer({ onTriggerModal }: FooterProps) {
 
             {/* Column 3: Legal */}
             <div>
-              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-widest mb-4">Legal</h4>
+              <h4 className="text-overline text-slate-300 mb-4">Legal</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     Privacy Policy
                   </a>
                 </li>
                 <li>
-                  <a href="#" onClick={(e) => e.preventDefault()} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <a href="#" onClick={(e) => e.preventDefault()} className="text-body-sm text-slate-400 hover:text-white transition-colors">
                     Terms of Service
                   </a>
                 </li>
@@ -126,16 +126,16 @@ export default function Footer({ onTriggerModal }: FooterProps) {
         </div>
 
         {/* Bottom Sub-Footer Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-medium">
-          <div>
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-body-sm text-slate-500">
+          <div className="font-medium">
             © {currentYear} MarTechAdda. All rights reserved.
           </div>
           <div className="flex gap-6 items-center">
-            <span className="flex items-center gap-1.5 cursor-pointer hover:text-slate-300 transition-colors">
-              <Globe className="h-3 w-3" /> English (US)
+            <span className="flex items-center gap-2 cursor-pointer hover:text-slate-300 transition-colors font-medium">
+              <Globe className="h-3.5 w-3.5" /> English (US)
             </span>
-            <span className="flex items-center gap-1.5 cursor-pointer hover:text-slate-300 transition-colors">
-              <HelpCircle className="h-3 w-3" /> Global Platform
+            <span className="flex items-center gap-2 cursor-pointer hover:text-slate-300 transition-colors font-medium">
+              <HelpCircle className="h-3.5 w-3.5" /> Global Platform
             </span>
           </div>
         </div>

@@ -29,15 +29,15 @@ export default function Sidebar({
   };
 
   return (
-    <div className="sticky top-28 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/60">
+    <div className="sticky top-28 bg-surface rounded-2xl p-6 shadow-sm border border-outline-variant">
       {/* Sidebar Header */}
-      <div className="px-3 pb-4 mb-4 border-b border-slate-100">
-        <h3 className="text-xl font-bold text-slate-900 tracking-tight">Categories</h3>
-        <p className="text-xs text-slate-500 font-medium mt-0.5">Browse FAQ by topic</p>
+      <div className="px-1 pb-4 mb-4 border-b border-outline-variant">
+        <h3 className="text-heading-sm text-on-surface font-semibold">Categories</h3>
+        <p className="text-body-sm text-on-surface-variant mt-1.5">Browse FAQ by topic</p>
       </div>
 
       {/* Nav Link Items */}
-      <nav className="space-y-1.5">
+      <nav className="space-y-1">
         {categories.map((cat) => {
           const isActive = cat.id === activeCategoryId;
           return (
@@ -46,15 +46,15 @@ export default function Sidebar({
               onClick={() => onSelectCategory(cat.id)}
               className={`w-full text-left rounded-xl px-4 py-3 flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer ${
                 isActive
-                  ? "bg-slate-900 text-white font-bold shadow-md shadow-slate-950/10 translate-x-1"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200"
+                  ? "bg-primary text-white font-semibold shadow-sm translate-x-1"
+                  : "text-on-surface-variant hover:bg-hover-bg hover:text-on-surface active:bg-outline-variant/40"
               }`}
             >
-              <div className="flex items-center gap-3">
-                {getIcon(cat.iconName, `h-5 w-5 shrink-0 ${isActive ? "text-white" : "text-slate-500"}`)}
-                <span className="text-sm font-semibold tracking-wide">{cat.name}</span>
+              <div className="flex items-center gap-3 min-w-0">
+                {getIcon(cat.iconName, `h-[18px] w-[18px] shrink-0 ${isActive ? "text-white" : "text-on-surface-variant/75"}`)}
+                <span className={`text-body-sm truncate ${isActive ? "font-semibold" : "font-medium"}`}>{cat.name}</span>
               </div>
-              <ChevronRight className={`h-4 w-4 shrink-0 transition-transform ${isActive ? "text-white rotate-90" : "text-slate-400 opacity-0 group-hover:opacity-100"}`} />
+              <ChevronRight className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isActive ? "text-white/80 rotate-90" : "text-on-surface-variant/40"}`} />
             </button>
           );
         })}
